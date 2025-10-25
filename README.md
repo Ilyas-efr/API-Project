@@ -198,14 +198,4 @@ x-api-key: <api_key>
 4. Push vers la branche
 5. Ouvrir une Pull Request
 
-## 📄 Licence
-
-Ce projet est sous licence MIT.
-
-## 👨‍💻 Auteur
-
-Développé avec ❤️ pour l'apprentissage des APIs modernes.
-
----
-
-**🎉 Projet complet avec toutes les fonctionnalités demandées !**
+BOUJDAA ILYAS
