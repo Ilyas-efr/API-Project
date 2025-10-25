@@ -1,0 +1,644 @@
+{
+  "info": {
+    "name": "API Express Supabase - Partie 2",
+    "description": "Collection pour tester l'API avec authentification JWT",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Register User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Ilyas Boujdaa\",\n  \"email\": \"ilyas@example.com\",\n  \"motDePasse\": \"motdepasse123\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/register",
+          "host": ["{{base_url}}"],
+          "path": ["register"]
+        }
+      }
+    },
+    {
+      "name": "Login User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"ilyas@example.com\",\n  \"motDePasse\": \"motdepasse123\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/login",
+          "host": ["{{base_url}}"],
+          "path": ["login"]
+        }
+      }
+    },
+    {
+      "name": "Get My User Info",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/my-user",
+          "host": ["{{base_url}}"],
+          "path": ["my-user"]
+        }
+      }
+    },
+    {
+      "name": "Get All Users",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/users",
+          "host": ["{{base_url}}"],
+          "path": ["users"]
+        }
+      }
+    },
+    {
+      "name": "Change Password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ancienMotDePasse\": \"motdepasse123\",\n  \"nouveauMotDePasse\": \"nouveaumotdepasse456\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/change-password",
+          "host": ["{{base_url}}"],
+          "path": ["change-password"]
+        }
+      }
+    },
+    {
+      "name": "Get All Roles (Admin)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_jwt_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/admin/roles",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "roles"]
+        }
+      }
+    },
+    {
+      "name": "Get All Users with Roles (Admin)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_jwt_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/admin/users",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "users"]
+        }
+      }
+    },
+    {
+      "name": "Create User with Role (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Test BAN User\",\n  \"email\": \"ban@example.com\",\n  \"motDePasse\": \"password123\",\n  \"roleId\": 3\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/admin/create-user",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "create-user"]
+        }
+      }
+    },
+    {
+      "name": "Change User Role (Admin)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": 6,\n  \"newRoleId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/admin/change-role",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "change-role"]
+        }
+      }
+    },
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Mon Super Produit\",\n  \"price\": 29.99,\n  \"description\": \"Description du produit\",\n  \"vendor\": \"Ma Boutique\",\n  \"type\": \"Électronique\",\n  \"inventory_quantity\": 10\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/products",
+          "host": ["{{base_url}}"],
+          "path": ["products"]
+        }
+      }
+    },
+    {
+      "name": "Get My Products",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/my-products",
+          "host": ["{{base_url}}"],
+          "path": ["my-products"]
+        }
+      }
+    },
+    {
+      "name": "Get All Products",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/products",
+          "host": ["{{base_url}}"],
+          "path": ["products"]
+        }
+      }
+    },
+    {
+      "name": "Get Product by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/products/1",
+          "host": ["{{base_url}}"],
+          "path": ["products", "1"]
+        }
+      }
+    },
+    {
+      "name": "Update Product",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Produit Modifié\",\n  \"price\": 39.99,\n  \"description\": \"Nouvelle description\",\n  \"inventory_quantity\": 15\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/products/1",
+          "host": ["{{base_url}}"],
+          "path": ["products", "1"]
+        }
+      }
+    },
+    {
+      "name": "Delete Product",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/products/1",
+          "host": ["{{base_url}}"],
+          "path": ["products", "1"]
+        }
+      }
+    },
+    {
+      "name": "Generate API Key",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Mon Application\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api-keys",
+          "host": ["{{base_url}}"],
+          "path": ["api-keys"]
+        }
+      }
+    },
+    {
+      "name": "List API Keys",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api-keys",
+          "host": ["{{base_url}}"],
+          "path": ["api-keys"]
+        }
+      }
+    },
+    {
+      "name": "Get API Key by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api-keys/1",
+          "host": ["{{base_url}}"],
+          "path": ["api-keys", "1"]
+        }
+      }
+    },
+    {
+      "name": "Update API Key (Activate/Deactivate)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"is_active\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api-keys/1",
+          "host": ["{{base_url}}"],
+          "path": ["api-keys", "1"]
+        }
+      }
+    },
+    {
+      "name": "Delete API Key",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api-keys/1",
+          "host": ["{{base_url}}"],
+          "path": ["api-keys", "1"]
+        }
+      }
+    },
+    {
+      "name": "Test with API Key - Get My Products",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{api_key}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/my-products",
+          "host": ["{{base_url}}"],
+          "path": ["my-products"]
+        }
+      }
+    },
+    {
+      "name": "Test with API Key - Create Product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{api_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Produit via API Key\",\n  \"price\": 49.99,\n  \"description\": \"Créé avec une clé API\",\n  \"vendor\": \"API Vendor\",\n  \"type\": \"API Test\",\n  \"inventory_quantity\": 20\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/products",
+          "host": ["{{base_url}}"],
+          "path": ["products"]
+        }
+      }
+    },
+    {
+      "name": "Webhook Test Configuration",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/webhooks/test",
+          "host": ["{{base_url}}"],
+          "path": ["webhooks", "test"]
+        }
+      }
+    },
+    {
+      "name": "Webhook Shopify Sales (Valid HMAC)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Shopify-Hmac-Sha256",
+            "value": "{{webhook_hmac}}"
+          },
+          {
+            "key": "X-Shopify-Topic",
+            "value": "orders/create"
+          },
+          {
+            "key": "X-Shopify-Shop-Domain",
+            "value": "test-shop.myshopify.com"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 12345,\n  \"order_number\": 1001,\n  \"total_price\": \"99.98\",\n  \"currency\": \"EUR\",\n  \"customer\": {\n    \"email\": \"customer@example.com\",\n    \"first_name\": \"John\",\n    \"last_name\": \"Doe\"\n  },\n  \"line_items\": [\n    {\n      \"id\": 1,\n      \"product_id\": 1,\n      \"title\": \"Produit Test 1\",\n      \"quantity\": 2,\n      \"price\": \"29.99\"\n    },\n    {\n      \"id\": 2,\n      \"product_id\": 2,\n      \"title\": \"Produit Test 2\",\n      \"quantity\": 1,\n      \"price\": \"39.99\"\n    }\n  ],\n  \"created_at\": \"2024-01-15T10:30:00Z\",\n  \"updated_at\": \"2024-01-15T10:30:00Z\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/webhooks/shopify-sales",
+          "host": ["{{base_url}}"],
+          "path": ["webhooks", "shopify-sales"]
+        }
+      }
+    },
+    {
+      "name": "Webhook Shopify Sales (Invalid HMAC)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Shopify-Hmac-Sha256",
+            "value": "invalid_signature"
+          },
+          {
+            "key": "X-Shopify-Topic",
+            "value": "orders/create"
+          },
+          {
+            "key": "X-Shopify-Shop-Domain",
+            "value": "test-shop.myshopify.com"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 12345,\n  \"order_number\": 1001,\n  \"total_price\": \"99.98\",\n  \"currency\": \"EUR\",\n  \"line_items\": [\n    {\n      \"id\": 1,\n      \"product_id\": 1,\n      \"title\": \"Produit Test 1\",\n      \"quantity\": 2,\n      \"price\": \"29.99\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/webhooks/shopify-sales",
+          "host": ["{{base_url}}"],
+          "path": ["webhooks", "shopify-sales"]
+        }
+      }
+    },
+    {
+      "name": "Get My Bestsellers (PREMIUM)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{premium_jwt_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/my-bestsellers",
+          "host": ["{{base_url}}"],
+          "path": ["my-bestsellers"]
+        }
+      }
+    },
+    {
+      "name": "Create Product with Image (PREMIUM)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{premium_jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "title",
+              "value": "Produit Premium avec Image",
+              "type": "text"
+            },
+            {
+              "key": "price",
+              "value": "99.99",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Produit premium avec image uploadée",
+              "type": "text"
+            },
+            {
+              "key": "vendor",
+              "value": "Premium Vendor",
+              "type": "text"
+            },
+            {
+              "key": "type",
+              "value": "Premium",
+              "type": "text"
+            },
+            {
+              "key": "inventory_quantity",
+              "value": "10",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": []
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/products",
+          "host": ["{{base_url}}"],
+          "path": ["products"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "jwt_token",
+      "value": "your_jwt_token_here"
+    },
+    {
+      "key": "admin_jwt_token",
+      "value": "your_admin_jwt_token_here"
+    },
+    {
+      "key": "api_key",
+      "value": "your_api_key_here"
+    },
+    {
+      "key": "webhook_hmac",
+      "value": "your_webhook_hmac_signature_here"
+    },
+    {
+      "key": "premium_jwt_token",
+      "value": "your_premium_jwt_token_here"
+    }
+  ]
+}
